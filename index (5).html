@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TULIWAMU SACCO</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>TULIWAMU SACCO</h1><p>Saving together, growing together</p></header>
+
+<div class="box">
+  <h3>Register</h3>
+  <label>Why are you registering?</label>
+  <label class="opt"><input type="radio" name="reason" value="loan.html"> Take a loan</label>
+  <label class="opt"><input type="radio" name="reason" value="account.html"> Open an account</label>
+  <label class="opt"><input type="radio" name="reason" value="learn.html"> Learn more about the account</label>
+  <button onclick="go()">Continue</button>
+</div>
+
+<script>
+  function go() {
+    var chosen = document.querySelector('input[name="reason"]:checked');
+    if (!chosen) { alert("Please choose a reason"); return; }
+    window.location.href = chosen.value;
+  }
+</script>
+</body>
+</html>
