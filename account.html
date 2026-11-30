@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open an Account - TULIWAMU SACCO</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>TULIWAMU SACCO</h1><p>Saving together, growing together</p></header>
+
+<form class="box" onsubmit="return done(event)">
+  <h3>Open an Account</h3>
+  <label>Name <input type="text" required></label>
+  <label>Village <input type="text" required></label>
+  <label>Email <input type="email" required></label>
+  <label>Password <input type="password" required minlength="6"></label>
+  <label>NIN Number <input type="text" required maxlength="14"></label>
+  <label>Photo of ID <input type="file" accept="image/*" required></label>
+  <button type="submit">Submit</button>
+  <p><a href="index.html">Back</a></p>
+</form>
+
+<script>
+  function done(e) {
+    e.preventDefault();
+    alert("Thank you! Your account request has been submitted.");
+    window.location.href = "index.html";
+    return false;
+  }
+</script>
+</body>
+</html>

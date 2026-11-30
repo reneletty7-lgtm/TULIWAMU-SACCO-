@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Take a Loan - TULIWAMU SACCO</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>TULIWAMU SACCO</h1><p>Saving together, growing together</p></header>
+
+<form class="box" onsubmit="return done(event)">
+  <h3>Take a Loan</h3>
+
+  <label>Reason for loan</label>
+  <label class="opt"><input type="radio" name="loanReason" value="business" required onclick="toggleOther()"> Business</label>
+  <label class="opt"><input type="radio" name="loanReason" value="school" onclick="toggleOther()"> School fees</label>
+  <label class="opt"><input type="radio" name="loanReason" value="travel" onclick="toggleOther()"> Travelling</label>
+  <label class="opt"><input type="radio" name="loanReason" value="others" onclick="toggleOther()"> Others</label>
+  <input type="text" id="otherReason" class="hidden" placeholder="Enter your reason">
+
+  <label>Choose amount</label>
+  <label class="opt"><input type="radio" name="amount" value="1" required> 100,000 - 150,000 (repay in 1 month)</label>
+  <label class="opt"><input type="radio" name="amount" value="2"> 200,000 - 300,000 (repay in 2 months)</label>
+  <label class="opt"><input type="radio" name="amount" value="3"> 350,000 - 450,000 (repay in 3 months)</label>
+  <label class="opt"><input type="radio" name="amount" value="4"> 500,000 - 650,000 (repay in 6 months)</label>
+
+  <button type="submit">Apply</button>
+  <p><a href="index.html">Back</a></p>
+</form>
+
+<script>
+  function toggleOther() {
+    var other = document.querySelector('input[name="loanReason"][value="others"]').checked;
+    var box = document.getElementById("otherReason");
+    box.classList.toggle("hidden", !other);
+    box.required = other;
+  }
+  function done(e) {
+    e.preventDefault();
+    alert("Thank you! Your loan application has been submitted.");
+    window.location.href = "index.html";
+    return false;
+  }
+</script>
+</body>
+</html>
